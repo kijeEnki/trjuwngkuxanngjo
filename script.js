@@ -95,6 +95,7 @@ function modernize(s) {
 	s = s.replaceAll("p", "h");
 	s = s.replace("ũ", "u");
 	s = s.replace("ĩ", "i");
+	s = s.replace("yy", "y");
 	s = s.replace(/w([oeiy])/, "$1");
 	s = s.replace(/([^aeiou])w/, "$1");
 	s = s.replace(/(a|o)h?u/, "ou");
