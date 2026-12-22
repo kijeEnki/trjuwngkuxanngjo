@@ -82,6 +82,7 @@ function kanaize(s, handakuon = true) {
 	handakuon || (s = s.replaceAll("p", "h"));
 	s = s.replace("ũ", "u");
 	s = s.replace("ĩ", "i");
+	s = s.replace("yy", "y");
 	s = s.replace(/([^aeiou])y/, "$1iy");
 	s = s.replace(/([^aeiou])w/, "$1uw");
 	for (i in kanaTable) {
@@ -105,6 +106,7 @@ function modernize(s) {
 }
 
 function hangulize(s) {
+	s = s.replace("yy", "y");
 	s = s.replace(/d(i|y)/, "j$1");
 	s = s.replace(/t(i|y)/, "ch$1");
 	s = s.replace(/(ch|j|s)y/, "$1");
