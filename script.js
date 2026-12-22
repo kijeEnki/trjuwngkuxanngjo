@@ -100,7 +100,7 @@ function modernize(s) {
 	s = s.replace(/(a|o)h?u/, "ou");
 	s = s.replace(/ih?u/, "yuu");
 	s = s.replace(/eh?u|yau/, "you");
-	s = s.replaceAll("yy", "y");
+	s = s.replace(/y+/g, "y");
 	s = s.replace(/([^aeiouy])y/, "$1ix");
 	s = s.replace(/d([iuy])/, "z$1");
 	return s;
