@@ -107,6 +107,7 @@ function modernize(s) {
 
 function hangulize(s) {
 	s = s.replace("yy", "y");
+	s = s.replace(/y(u?i|w|oe)/, "$1");
 	s = s.replace(/d(i|y)/, "j$1");
 	s = s.replace(/t(i|y)/, "ch$1");
 	s = s.replace(/(ch|j|s)y/, "$1");
@@ -670,7 +671,7 @@ const koInitials = {
 	"tr": "d", "trh": "t", "dr": "d", "nr": "n",
 	"ts": "j", "tsh": "ch", "dz": "j", "s": "s", "z": "s",
 	"tsr": "j", "tsrh": "ch", "dzr": "s", "sr": "s", "zr": "s",
-	"tsy": "j", "tsyh": "ch", "dzy": "s", "sy": "s", "zy": "s", "ny": "X",
+	"tsy": "j", "tsyh": "ch", "dzy": "s", "sy": "s", "zy": "s", "ny": "X", "y": "Xy",
 	"k": "g", "kh": "g", "g": "g", "ng": "X",
 	"'": "X", "x": "h", "h": "h"
 }
