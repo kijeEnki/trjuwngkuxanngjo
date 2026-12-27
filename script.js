@@ -4,7 +4,7 @@ const initials = [
 	"tr", "trh", "dr", "nr",
 	"ts", "tsh", "dz", "s", "z",
 	"tsr", "tsrh", "dzr", "sr", "zr",
-	"tsy", "tsyh", "dzy", "sy", "zy", "y",
+	"tsy", "tsyh", "dzy", "sy", "zy", "ny", "y",
 	"k", "kh", "g", "ng",
 	"'", "x", "h"
 ]
@@ -82,7 +82,6 @@ function kanaize(s, handakuon = true) {
 	handakuon || (s = s.replaceAll("p", "h"));
 	s = s.replace("ũ", "u");
 	s = s.replace("ĩ", "i");
-	s = s.replace("yy", "y");
 	s = s.replace(/([^aeiou])y/, "$1iy");
 	s = s.replace(/([^aeiou])w/, "$1uw");
 	for (i in kanaTable) {
@@ -100,15 +99,12 @@ function modernize(s) {
 	s = s.replace(/(a|o)h?u/, "ou");
 	s = s.replace(/ih?u/, "yuu");
 	s = s.replace(/eh?u|yau/, "you");
-	s = s.replace(/y+/g, "y");
-	s = s.replace(/([^aeiouy])y/, "$1ix");
+	s = s.replace(/([^aeiou])y/, "$1ix");
 	s = s.replace(/d([iuy])/, "z$1");
 	return s;
 }
 
 function hangulize(s) {
-	s = s.replace("yy", "y");
-	s = s.replace(/y(u?i|w|oe)/, "$1");
 	s = s.replace(/d(i|y)/, "j$1");
 	s = s.replace(/t(i|y)/, "ch$1");
 	s = s.replace(/(ch|j|s)y/, "$1");
@@ -524,7 +520,7 @@ const koFinals = {
 	"wen": ["won", "won", "won", "won", "won", "won", "won", "won"],
 	"on": ["yun", "yun", "yun", "yun", "yun", "yun", "yun", "yun"],
 	"won": ["on", "on", "on", "on", "on", "on", "on", "on"],
-	"jwon": ["eon", "eon", "eon", "eon", "eon", "eon", "eon", "won"],
+	"jwon": ["eon", "eon", "eon", "eon", "eon", "eon", "eon", "weon"],
 	"in": ["eun", "eun", "eun", "eun", "eun", "eun", "eun", "eun"],
 	"jin": ["in", "in", "in", "in", "in", "in", "in", "in"],
 	"win": ["un", "un", "un", "un", "un", "un", "un", "un"],
@@ -663,7 +659,8 @@ const kanInitials = {
 	"ng": "g",
 	"x": "k",
 	"h": "k",
-	"'": ""
+	"'": "",
+	"ny": "z"
 }
 
 const koInitials = {
@@ -672,7 +669,7 @@ const koInitials = {
 	"tr": "d", "trh": "t", "dr": "d", "nr": "n",
 	"ts": "j", "tsh": "ch", "dz": "j", "s": "s", "z": "s",
 	"tsr": "j", "tsrh": "ch", "dzr": "s", "sr": "s", "zr": "s",
-	"tsy": "j", "tsyh": "ch", "dzy": "s", "sy": "s", "zy": "s", "ny": "X", "y": "Xy",
+	"tsy": "j", "tsyh": "ch", "dzy": "s", "sy": "s", "zy": "s", "ny": "X",
 	"k": "g", "kh": "g", "g": "g", "ng": "X",
 	"'": "X", "x": "h", "h": "h"
 }
